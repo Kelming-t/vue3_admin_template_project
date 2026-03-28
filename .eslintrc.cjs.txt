@@ -1,0 +1,107 @@
+// /**
+//  * @file .eslintrc.cjs
+//  * @description
+//  * ESLint configuration file for a Vue 3 + TypeScript project.
+//  * 
+//  * 主要作用：
+//  * - 配置代码风格和质量检查，适用于 Vue 3 和 TypeScript 项目。
+//  * - 指定代码运行环境（浏览器、ES2021）。
+//  * - 继承推荐的 ESLint、Vue 3、TypeScript 规则集，确保最佳实践。
+//  * - 配置解析器支持 TypeScript 和 Vue 文件。
+//  * - 自定义规则以适应团队或项目的具体需求（如关闭多词组件名、props 默认值等）。
+//  * - 根据环境（开发/生产）调整 console 和 debugger 的使用限制。
+//  * - 忽略特定目录和文件（如 dist、node_modules、coverage）。
+//  * - 声明全局变量，避免未定义报错，支持 Vue 3 Composition API 宏。
+//  */
+// // .eslintrc.cjs
+// module.exports = {                          // 导出配置对象，使 ESLint 可以读取此配置文件
+// //    root: true,                             // 标记为根配置文件，阻止 ESLint 继续向上查找父级配置
+  
+//   // 1. 环境配置 (Environment Configuration)
+//   env: {                                    // 定义代码运行的环境，启用对应的全局变量
+//     browser: true,                          // 启用浏览器环境全局变量（如 window、document 等）
+//     es2021: true,                           // 启用 ES2021 语法特性及全局变量（如 Promise、BigInt 等）
+//      node: true                           // Node.js 环境全局变量（如 process、require 等）
+//   },
+  
+//   // 2. 继承规则集 (Extended Rulesets)
+//   extends: [                                // 继承其他配置包的规则，按顺序叠加
+//     'eslint:recommended',                   // 启用 ESLint 官方推荐的基础规则
+//     'plugin:vue/vue3-recommended',           // 启用 Vue 3 官方推荐的规则集
+//     'plugin:@typescript-eslint/recommended', // 启用 TypeScript 官方推荐的规则集
+//   ],
+
+//   //要为特定类型的文件指定处理器
+//   "overrides": [
+//   ],
+
+//   // 3. 解析器配置 (Parser Configuration)
+//   //指定解析器：解析器
+//   //Esprima 默认解析器
+//   //babel-ESLint babel解析器
+//   //@typescript-eslint/parser ts解析器
+//   parser: 'vue-eslint-parser',              // 使用 vue-eslint-parser 解析 .vue 文件
+//   parserOptions: {                          // 解析器的详细配置选项
+//     parser: '@typescript-eslint/parser',    // 底层使用 TypeScript 解析器处理 <script> 中的 TS 代码
+//     ecmaVersion: 'latest',                  // 支持最新的 ECMAScript 语法版本
+//     sourceType: 'module',                   // 指定代码模块类型为 ES Module（支持 import/export） 设置为"script"(默认)，或者"module"在ECMAScript
+//     ecmaFeatures: {                         // 启用额外的语言特性
+//       jsx: true,                            // 启用 JSX 语法支持（用于 .tsx 文件）
+//     },
+//   },
+  
+//   // 4. 插件配置 (Plugin Configuration)
+//   plugins: [                                // 加载额外的 ESLint 插件，提供自定义规则
+//     'vue',                                  // 加载 Vue 插件，提供 Vue 特定规则（如 vue/ 开头的规则）
+//     '@typescript-eslint',                   // 加载 TypeScript 插件，提供 TS 特定规则（如 @typescript-eslint/ 开头的规则）
+//   ],
+  
+//   // 5. 自定义规则 (Custom Rules)
+//   rules: {                                  // 自定义规则配置，覆盖 extends 继承的规则
+//     // // Vue 3 特定规则 (Vue 3 Specific Rules)
+//     // 'vue/multi-word-component-names': 'off', // 关闭组件名必须为多单词的限制（允许单字组件名如 Home.vue）
+//     // 'vue/singleline-html-element-content-newline': 'off', // 关闭单行元素内容必须换行的要求
+//     // 'vue/max-attributes-per-line': ['error', { // 限制每行属性数量，超出报错
+//     //   singleline: {
+//     //     max: 3,                             // 单行标签最多允许 3 个属性
+//     //   },
+//     //   multiline: {
+//     //     max: 1,                             // 多行标签每行最多 1 个属性
+//     //   },
+//     // }],
+//     // 'vue/require-default-prop': 'off',      // 关闭 props 必须设置默认值的要求
+//     // 'vue/require-explicit-emits': 'error',  // 要求组件必须显式声明 emits（Vue 3 最佳实践）
+    
+//     // // TypeScript 规则 (TypeScript Rules)
+//     // '@typescript-eslint/no-unused-vars': ['warn', { // 未使用变量发出警告（非错误）
+//     //   argsIgnorePattern: '^_',              // 以 _ 开头的函数参数不算未使用（如 _event）
+//     //   varsIgnorePattern: '^_',              // 以 _ 开头的变量不算未使用（如 _count）
+//     // }],
+//     // '@typescript-eslint/no-explicit-any': 'warn', // 使用 any 类型时发出警告（鼓励使用具体类型）
+//     // '@typescript-eslint/explicit-module-boundary-types': 'off', // 关闭模块导出函数必须声明返回类型的要求
+    
+//     // // ESLint 基础规则 (ESLint Base Rules)
+//     // 'no-console': process.env.NODE_ENV === 'production' ? 'warn' : 'off', // 生产环境警告 console 使用，开发环境允许
+//     // 'no-debugger': process.env.NODE_ENV === 'production' ? 'error' : 'off', // 生产环境禁止 debugger 语句，开发环境允许
+//     // 'no-unused-vars': 'off',                // 关闭基础规则的未使用变量检查（使用 TypeScript 版本替代）
+//     // 'semi': ['error', 'never'],             // 禁止语句末尾添加分号
+//     // 'quotes': ['error', 'single'],          // 强制使用单引号，双引号报错
+//     // 'indent': ['error', 2],                 // 强制使用 2 空格缩进，其他缩进方式报错
+//   },
+  
+// //   // 6. 忽略配置 (Ignore Configuration)
+// //   ignorePatterns: [                         // 指定 ESLint 忽略的文件和目录模式
+// //     'dist/',                               // 忽略构建输出目录
+// //     'node_modules/',                       // 忽略依赖包目录
+// //     '*.min.js',                            // 忽略压缩后的 JS 文件
+// //     'coverage/',                           // 忽略测试覆盖率报告目录
+// //   ],
+  
+// //   // 7. 全局变量 (Global Variables)
+// //   globals: {                                // 声明全局变量，避免 'xxx is not defined' 报错
+// //     defineProps: 'readonly',                // Vue 3 <script setup> 宏，只读不可重新赋值
+// //     defineEmits: 'readonly',                // Vue 3 <script setup> 宏，只读不可重新赋值
+// //     defineExpose: 'readonly',               // Vue 3 <script setup> 宏，只读不可重新赋值
+// //     withDefaults: 'readonly',               // Vue 3 <script setup> 宏，只读不可重新赋值
+// //   },
+// }
