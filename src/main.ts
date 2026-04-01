@@ -4,7 +4,7 @@ import App from './App.vue'
 createApp(App).mount('#app')
 
 const fun = () => {
-  console.log("hello world");
+  console.log('hello world')
 }
 
 fun()
